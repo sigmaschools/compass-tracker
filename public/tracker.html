@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compass Mastery Tracker — Mockup</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8f9fa; color: #1a1a2e; padding: 32px; }
+  h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { color: #666; font-size: 14px; margin-bottom: 32px; }
+  .dashboard { display: grid; grid-template-columns: 1fr 320px; gap: 32px; max-width: 1100px; }
+  
+  /* Heat Maps */
+  .heat-maps { display: flex; flex-direction: column; gap: 24px; }
+  .subject-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .subject-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .subject-name { font-size: 16px; font-weight: 600; }
+  .subject-pct { font-size: 14px; font-weight: 600; padding: 2px 10px; border-radius: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+  .cell { aspect-ratio: 1; border-radius: 3px; position: relative; cursor: pointer; transition: transform 0.1s; }
+  .cell:hover { transform: scale(1.15); z-index: 1; }
+  .cell[data-level="0"] { background: #e9ecef; }
+  .cell[data-level="1"] { background: #ffd43b; }
+  .cell[data-level="2"] { background: #69db7c; }
+  .cell[data-level="3"] { background: #20c997; }
+  .cell[data-level="4"] { background: #099268; }
+  .cell .tooltip { display: none; position: absolute; bottom: 110%; left: 50%; transform: translateX(-50%); background: #1a1a2e; color: white; padding: 4px 8px; border-radius: 4px; font-size: 11px; white-space: nowrap; z-index: 10; }
+  .cell:hover .tooltip { display: block; }
+
+  /* Legend */
+  .legend { display: flex; gap: 12px; margin-bottom: 24px; align-items: center; font-size: 12px; color: #666; }
+  .legend-item { display: flex; align-items: center; gap: 4px; }
+  .legend-swatch { width: 12px; height: 12px; border-radius: 2px; }
+
+  /* Checkchart */
+  .checkchart { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); height: fit-content; }
+  .checkchart h2 { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+  .milestone { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f3f5; }
+  .milestone:last-child { border-bottom: none; }
+  .milestone input[type="checkbox"] { width: 18px; height: 18px; accent-color: #099268; }
+  .milestone label { font-size: 14px; cursor: pointer; }
+  .milestone.done label { color: #adb5bd; text-decoration: line-through; }
+  .milestone .badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-left: auto; }
+  .badge-mastered { background: #d3f9d8; color: #099268; }
+  .badge-progress { background: #fff3bf; color: #e67700; }
+  .badge-not-started { background: #f1f3f5; color: #868e96; }
+
+  /* Student Info */
+  .student-info { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 24px; }
+  .student-info h2 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .student-meta { font-size: 13px; color: #666; line-height: 1.6; }
+
+  /* Pct colors */
+  .pct-high { background: #d3f9d8; color: #099268; }
+  .pct-mid { background: #fff3bf; color: #e67700; }
+  .pct-low { background: #ffe3e3; color: #c92a2a; }
+
+  /* Footer */
+  .footer { margin-top: 32px; text-align: center; font-size: 12px; color: #adb5bd; }
+</style>
+</head>
+<body>
+
+<h1>🧭 Compass Mastery Tracker</h1>
+<p class="subtitle">Student view — Max V. · Grade 4 · Sigma School</p>
+
+<div class="legend">
+  <span style="font-weight:600;">Mastery:</span>
+  <div class="legend-item"><div class="legend-swatch" style="background:#e9ecef"></div> Not started</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#ffd43b"></div> Introduced</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#69db7c"></div> Developing</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#20c997"></div> Proficient</div>
+  <div class="legend-item"><div class="legend-swatch" style="background:#099268"></div> Mastered</div>
+</div>
+
+<div class="dashboard">
+  <div class="heat-maps" id="heatmaps"></div>
+  <div>
+    <div class="student-info">
+      <h2>📊 Overall Progress</h2>
+      <div class="student-meta">
+        <strong>Overall mastery:</strong> 42%<br>
+        <strong>Skills assessed:</strong> 144 / 192<br>
+        <strong>STAR aligned:</strong> Texas TEKS Grade 4<br>
+        <strong>Last assessment:</strong> Feb 18, 2026
+      </div>
+    </div>
+    <div class="checkchart">
+      <h2>🏆 Milestone Checkchart</h2>
+      <div id="milestones"></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">Compass Mastery Tracker · Data owned by the student · Powered by Compass SDK</div>
+
+<script>
+const subjects = [
+  {
+    name: "Math", icon: "➕", skills: 48, pct: 58,
+    cells: [4,4,3,4,3,3,2,4,3,2,1,0, 4,3,4,2,3,2,1,2,1,0,0,0, 4,4,3,3,2,2,1,1,0,0,0,0, 3,3,2,2,1,1,0,0,0,0,0,0],
+    skillNames: [
+      "Place value to millions","Rounding whole numbers","Addition fluency","Subtraction fluency",
+      "Multiplication (1-digit)","Multiplication (2-digit)","Division (1-digit)","Division with remainders",
+      "Factors & multiples","Prime & composite","Equivalent fractions","Comparing fractions",
+      "Adding fractions","Subtracting fractions","Mixed numbers","Decimals to hundredths",
+      "Decimal comparison","Perimeter","Area of rectangles","Area of composite shapes",
+      "Angles (acute/obtuse)","Measuring angles","Lines of symmetry","Coordinate basics",
+      "Number patterns","Input-output tables","Strip diagrams","Multi-step problems",
+      "Estimation strategies","Data from tables","Bar graphs","Dot plots",
+      "Elapsed time","Money calculations","Unit conversions (length)","Unit conversions (weight)",
+      "Unit conversions (capacity)","Geometry vocab","Classifying triangles","Classifying quadrilaterals",
+      "Lines/rays/segments","Parallel & perpendicular","Personal finance basics","Income vs spending",
+      "Saving concepts","Financial institutions","Number lines","Order of operations"
+    ]
+  },
+  {
+    name: "Reading", icon: "📖", skills: 48, pct: 52,
+    cells: [4,4,4,3,3,3,2,2,1,1,0,0, 4,3,3,3,2,2,2,1,1,0,0,0, 3,3,3,2,2,2,1,1,1,0,0,0, 4,3,3,2,2,1,1,0,0,0,0,0],
+    skillNames: [
+      "Main idea","Supporting details","Summarizing fiction","Summarizing nonfiction",
+      "Making inferences","Drawing conclusions","Author's purpose","Point of view",
+      "Fact vs opinion","Text features","Cause & effect","Compare & contrast",
+      "Sequence of events","Character traits","Character motivation","Setting analysis",
+      "Theme identification","Plot structure","Conflict & resolution","Figurative language",
+      "Simile & metaphor","Idioms & adages","Context clues","Multiple meaning words",
+      "Prefixes","Suffixes","Root words","Dictionary skills",
+      "Text structure","Procedural text","Poetry elements","Drama elements",
+      "Myth & fable","Historical fiction","Informational text","Persuasive text",
+      "Primary sources","Graphic sources","Making predictions","Monitoring comprehension",
+      "Asking questions","Visualizing","Connecting texts","Synthesizing",
+      "Citing evidence","Paraphrasing","Evaluating sources","Media literacy"
+    ]
+  },
+  {
+    name: "Language", icon: "✏️", skills: 48, pct: 27,
+    cells: [4,3,3,2,2,1,1,0,0,0,0,0, 3,3,2,2,1,1,0,0,0,0,0,0, 2,2,1,1,1,0,0,0,0,0,0,0, 1,1,1,0,0,0,0,0,0,0,0,0],
+    skillNames: [
+      "Complete sentences","Compound sentences","Complex sentences","Subject-verb agreement",
+      "Verb tenses (past)","Verb tenses (present)","Verb tenses (future)","Irregular verbs",
+      "Pronouns","Adjectives","Adverbs","Prepositions",
+      "Capitalization rules","End punctuation","Commas in series","Commas in compound",
+      "Apostrophes","Quotation marks","Spelling patterns","Commonly confused words",
+      "Paragraph structure","Topic sentences","Supporting sentences","Concluding sentences",
+      "Narrative writing","Descriptive writing","Informational writing","Persuasive writing",
+      "Editing for grammar","Editing for spelling","Editing for punctuation","Revising for clarity",
+      "Revising for organization","Research skills","Note-taking","Outlining",
+      "Friendly letters","Formal letters","Dialogue writing","Poetry writing",
+      "Handwriting/typing","Presentation skills","Listening skills","Speaking skills",
+      "Collaborative discussion","Giving feedback","Receiving feedback","Self-assessment"
+    ]
+  },
+  {
+    name: "Science", icon: "🔬", skills: 48, pct: 19,
+    cells: [3,2,2,1,1,0,0,0,0,0,0,0, 2,2,1,1,0,0,0,0,0,0,0,0, 1,1,1,0,0,0,0,0,0,0,0,0, 1,0,0,0,0,0,0,0,0,0,0,0],
+    skillNames: [
+      "Scientific method","Forming hypotheses","Conducting experiments","Recording data",
+      "Analyzing results","Drawing conclusions","Lab safety","Measurement tools",
+      "States of matter","Physical properties","Chemical changes","Mixtures & solutions",
+      "Force & motion","Speed & velocity","Gravity","Magnetism",
+      "Simple machines","Energy forms","Energy transfer","Sound waves",
+      "Light properties","Electrical circuits","Conductors/insulators","Renewable energy",
+      "Water cycle","Weather patterns","Climate zones","Natural disasters",
+      "Soil & erosion","Rock cycle","Fossils","Earth's layers",
+      "Solar system","Moon phases","Day/night cycle","Seasons",
+      "Plant life cycles","Animal life cycles","Food chains","Ecosystems",
+      "Adaptations","Inherited traits","Learned behaviors","Environmental changes",
+      "Conservation","Natural resources","Pollution","Engineering design"
+    ]
+  }
+];
+
+const milestones = [
+  { name: "Tie shoes", status: "mastered", checked: true },
+  { name: "Give a 3-minute speech", status: "mastered", checked: true },
+  { name: "Build a log cabin model", status: "progress", checked: false },
+  { name: "Launch a model rocket", status: "not-started", checked: false },
+  { name: "Write a research paper", status: "progress", checked: false },
+  { name: "Cook a meal for the family", status: "not-started", checked: false },
+  { name: "Read 25 books this year", status: "progress", checked: false },
+  { name: "Complete a science fair project", status: "not-started", checked: false },
+];
+
+// Render heat maps
+const heatmapContainer = document.getElementById('heatmaps');
+subjects.forEach(subj => {
+  const pctClass = subj.pct >= 50 ? 'pct-high' : subj.pct >= 25 ? 'pct-mid' : 'pct-low';
+  const card = document.createElement('div');
+  card.className = 'subject-card';
+  card.innerHTML = `
+    <div class="subject-header">
+      <span class="subject-name">${subj.icon} ${subj.name}</span>
+      <span class="subject-pct ${pctClass}">${subj.pct}% mastered</span>
+    </div>
+    <div class="grid">
+      ${subj.cells.map((level, i) => {
+        const labels = ['Not started','Introduced','Developing','Proficient','Mastered'];
+        const skillName = subj.skillNames?.[i] || `Skill ${i+1}`;
+        return `<div class="cell" data-level="${level}"><span class="tooltip">${skillName}: ${labels[level]}</span></div>`;
+      }).join('')}
+    </div>
+  `;
+  heatmapContainer.appendChild(card);
+});
+
+// Render milestones
+const milestoneContainer = document.getElementById('milestones');
+milestones.forEach(m => {
+  const badgeClass = m.status === 'mastered' ? 'badge-mastered' : m.status === 'progress' ? 'badge-progress' : 'badge-not-started';
+  const badgeText = m.status === 'mastered' ? '✓ Done' : m.status === 'progress' ? 'In Progress' : 'Not Started';
+  const div = document.createElement('div');
+  div.className = `milestone ${m.checked ? 'done' : ''}`;
+  div.innerHTML = `
+    <input type="checkbox" ${m.checked ? 'checked' : ''} disabled>
+    <label>${m.name}</label>
+    <span class="badge ${badgeClass}">${badgeText}</span>
+  `;
+  milestoneContainer.appendChild(div);
+});
+</script>
+</body>
+</html>

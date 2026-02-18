@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compass Mastery Tracker — Workflow</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8f9fa; color: #1a1a2e; padding: 32px; }
+  h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { color: #666; font-size: 14px; margin-bottom: 40px; }
+  
+  svg { display: block; margin: 0 auto; }
+  
+  .node rect { rx: 12; ry: 12; stroke-width: 2; }
+  .node text { font-family: -apple-system, sans-serif; font-size: 13px; }
+  .node .title { font-weight: 700; font-size: 14px; }
+  .node .desc { font-size: 11px; fill: #666; }
+  
+  .arrow { stroke: #adb5bd; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+  .arrow-label { font-family: -apple-system, sans-serif; font-size: 10px; fill: #868e96; }
+  
+  .phase-label { font-family: -apple-system, sans-serif; font-size: 11px; fill: #868e96; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+  
+  .section { margin-top: 48px; }
+  .section h2 { font-size: 18px; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<h1>🧭 Compass Mastery Tracker — Workflow</h1>
+<p class="subtitle">Assessment → Tracking → Testing pipeline</p>
+
+<svg width="860" height="720" viewBox="0 0 860 720">
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#adb5bd" />
+    </marker>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e7f5ff" />
+      <stop offset="100%" stop-color="#d0ebff" />
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff9db" />
+      <stop offset="100%" stop-color="#fff3bf" />
+    </linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d3f9d8" />
+      <stop offset="100%" stop-color="#b2f2bb" />
+    </linearGradient>
+    <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8d3f9" />
+      <stop offset="100%" stop-color="#d0bfff" />
+    </linearGradient>
+    <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe3e3" />
+      <stop offset="100%" stop-color="#ffc9c9" />
+    </linearGradient>
+  </defs>
+
+  <!-- Phase 1: Standards -->
+  <text x="30" y="30" class="phase-label">Phase 1 — Standards Mapping</text>
+  
+  <g class="node" transform="translate(30, 45)">
+    <rect width="240" height="80" fill="url(#g1)" stroke="#74c0fc" />
+    <text x="120" y="30" text-anchor="middle" class="title">📋 Texas STAR / TEKS</text>
+    <text x="120" y="48" text-anchor="middle" class="desc">State standards & criteria</text>
+    <text x="120" y="62" text-anchor="middle" class="desc">Grade-level expectations</text>
+  </g>
+
+  <path class="arrow" d="M 270 85 L 320 85" />
+
+  <g class="node" transform="translate(320, 45)">
+    <rect width="240" height="80" fill="url(#g1)" stroke="#74c0fc" />
+    <text x="120" y="30" text-anchor="middle" class="title">🗺️ Skill Mapping</text>
+    <text x="120" y="48" text-anchor="middle" class="desc">Map standards → discrete skills</text>
+    <text x="120" y="62" text-anchor="middle" class="desc">Per subject, per grade level</text>
+  </g>
+
+  <path class="arrow" d="M 560 85 L 610 85" />
+
+  <g class="node" transform="translate(610, 45)">
+    <rect width="220" height="80" fill="url(#g1)" stroke="#74c0fc" />
+    <text x="110" y="30" text-anchor="middle" class="title">🔥 Heat Map Design</text>
+    <text x="110" y="48" text-anchor="middle" class="desc">Grid per subject area</text>
+    <text x="110" y="62" text-anchor="middle" class="desc">Each cell = one skill</text>
+  </g>
+
+  <!-- Arrow down -->
+  <path class="arrow" d="M 720 125 L 720 170" />
+
+  <!-- Phase 2: Assessment -->
+  <text x="30" y="175" class="phase-label">Phase 2 — Assessment</text>
+  
+  <g class="node" transform="translate(610, 190)">
+    <rect width="220" height="80" fill="url(#g2)" stroke="#ffd43b" />
+    <text x="110" y="30" text-anchor="middle" class="title">📝 Assessment Design</text>
+    <text x="110" y="48" text-anchor="middle" class="desc">Measure mastery per skill</text>
+    <text x="110" y="62" text-anchor="middle" class="desc">AI-assisted + guide input</text>
+  </g>
+
+  <path class="arrow" d="M 610 230 L 560 230" />
+
+  <g class="node" transform="translate(320, 190)">
+    <rect width="240" height="80" fill="url(#g2)" stroke="#ffd43b" />
+    <text x="120" y="30" text-anchor="middle" class="title">🎯 Student Assessment</text>
+    <text x="120" y="48" text-anchor="middle" class="desc">Student completes assessment</text>
+    <text x="120" y="62" text-anchor="middle" class="desc">Results scored per skill level</text>
+  </g>
+
+  <path class="arrow" d="M 320 230 L 270 230" />
+
+  <g class="node" transform="translate(30, 190)">
+    <rect width="240" height="80" fill="url(#g2)" stroke="#ffd43b" />
+    <text x="120" y="30" text-anchor="middle" class="title">📊 Heat Map Updated</text>
+    <text x="120" y="48" text-anchor="middle" class="desc">Cells fill with mastery level</text>
+    <text x="120" y="62" text-anchor="middle" class="desc">Gaps become visible</text>
+  </g>
+
+  <!-- Arrow down -->
+  <path class="arrow" d="M 150 270 L 150 315" />
+
+  <!-- Phase 3: Tracking -->
+  <text x="30" y="320" class="phase-label">Phase 3 — Tracking & Progress</text>
+
+  <g class="node" transform="translate(30, 335)">
+    <rect width="240" height="80" fill="url(#g3)" stroke="#51cf66" />
+    <text x="120" y="30" text-anchor="middle" class="title">📈 Progress Tracking</text>
+    <text x="120" y="48" text-anchor="middle" class="desc">Student sees their heat maps</text>
+    <text x="120" y="62" text-anchor="middle" class="desc">Guides monitor & intervene</text>
+  </g>
+
+  <path class="arrow" d="M 270 375 L 320 375" />
+
+  <g class="node" transform="translate(320, 335)">
+    <rect width="240" height="80" fill="url(#g3)" stroke="#51cf66" />
+    <text x="120" y="30" text-anchor="middle" class="title">🎯 Gap Identification</text>
+    <text x="120" y="48" text-anchor="middle" class="desc">Empty cells = skills to work on</text>
+    <text x="120" y="62" text-anchor="middle" class="desc">Targeted learning paths</text>
+  </g>
+
+  <path class="arrow" d="M 560 375 L 610 375" />
+
+  <g class="node" transform="translate(610, 335)">
+    <rect width="220" height="80" fill="url(#g3)" stroke="#51cf66" />
+    <text x="110" y="30" text-anchor="middle" class="title">🔄 Reassessment</text>
+    <text x="110" y="48" text-anchor="middle" class="desc">Periodic re-evaluation</text>
+    <text x="110" y="62" text-anchor="middle" class="desc">Heat maps update over time</text>
+  </g>
+
+  <!-- Arrow loop back -->
+  <path class="arrow" d="M 720 415 C 720 445, 780 445, 780 375 C 780 305, 780 280, 720 270" />
+  <text x="795" y="350" class="arrow-label">Continuous</text>
+  <text x="795" y="362" class="arrow-label">cycle</text>
+
+  <!-- Arrow down from tracking -->
+  <path class="arrow" d="M 440 415 L 440 460" />
+
+  <!-- Phase 4: Testing -->
+  <text x="30" y="465" class="phase-label">Phase 4 — Standardized Test Readiness</text>
+
+  <g class="node" transform="translate(30, 480)">
+    <rect width="240" height="80" fill="url(#g5)" stroke="#ff8787" />
+    <text x="120" y="30" text-anchor="middle" class="title">✅ Readiness Dashboard</text>
+    <text x="120" y="48" text-anchor="middle" class="desc">Overall STAR alignment %</text>
+    <text x="120" y="62" text-anchor="middle" class="desc">Predict test performance</text>
+  </g>
+
+  <path class="arrow" d="M 270 520 L 320 520" />
+
+  <g class="node" transform="translate(320, 480)">
+    <rect width="240" height="80" fill="url(#g5)" stroke="#ff8787" />
+    <text x="120" y="30" text-anchor="middle" class="title">📋 Standardized Test</text>
+    <text x="120" y="48" text-anchor="middle" class="desc">Student takes STAAR / etc.</text>
+    <text x="120" y="62" text-anchor="middle" class="desc">Prepared via mastery path</text>
+  </g>
+
+  <path class="arrow" d="M 560 520 L 610 520" />
+
+  <g class="node" transform="translate(610, 480)">
+    <rect width="220" height="80" fill="url(#g5)" stroke="#ff8787" />
+    <text x="110" y="30" text-anchor="middle" class="title">🏆 Results → Tracker</text>
+    <text x="110" y="48" text-anchor="middle" class="desc">Test results feed back</text>
+    <text x="110" y="62" text-anchor="middle" class="desc">Validate mastery levels</text>
+  </g>
+
+  <!-- Phase 5: Platform -->
+  <text x="30" y="600" class="phase-label">Phase 5 — Platform & Ecosystem</text>
+
+  <g class="node" transform="translate(30, 615)">
+    <rect width="200" height="80" fill="url(#g4)" stroke="#9775fa" />
+    <text x="100" y="30" text-anchor="middle" class="title">🔧 Compass SDK</text>
+    <text x="100" y="48" text-anchor="middle" class="desc">API for tracker data</text>
+    <text x="100" y="62" text-anchor="middle" class="desc">Read/write mastery</text>
+  </g>
+
+  <path class="arrow" d="M 230 655 L 270 655" />
+
+  <g class="node" transform="translate(270, 615)">
+    <rect width="200" height="80" fill="url(#g4)" stroke="#9775fa" />
+    <text x="100" y="30" text-anchor="middle" class="title">📦 Compass Node</text>
+    <text x="100" y="48" text-anchor="middle" class="desc">Free tracker bundled</text>
+    <text x="100" y="62" text-anchor="middle" class="desc">Schools deploy this</text>
+  </g>
+
+  <path class="arrow" d="M 470 655 L 510 655" />
+
+  <g class="node" transform="translate(510, 615)">
+    <rect width="200" height="80" fill="url(#g4)" stroke="#9775fa" />
+    <text x="100" y="30" text-anchor="middle" class="title">🛒 App Marketplace</text>
+    <text x="100" y="48" text-anchor="middle" class="desc">3rd party apps</text>
+    <text x="100" y="62" text-anchor="middle" class="desc">Plug into tracker via SDK</text>
+  </g>
+
+  <!-- Data ownership callout -->
+  <rect x="30" y="710" width="800" height="1" fill="#e9ecef" />
+</svg>
+
+<div style="text-align: center; margin-top: 16px; font-size: 13px; color: #868e96;">
+  <strong>Core principle:</strong> Students own their data — not the schools. The tracker travels with the student.
+</div>
+
+</body>
+</html>
